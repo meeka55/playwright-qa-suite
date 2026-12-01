@@ -1,3 +1,4 @@
+import pytest
 import pytest, requests
 
 BASE = "https://jsonplaceholder.typicode.com"

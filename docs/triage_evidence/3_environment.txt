@@ -1,0 +1,6 @@
+ImportError while loading conftest '/workspaces/playwright-qa-suite/conftest.py'.
+conftest.py:2: in <module>
+    from pages.login_page import LoginPage
+pages/login_page.py:1: in <module>
+    from playwright.sync_api import Page
+E   ModuleNotFoundError: No module named 'playwright'
