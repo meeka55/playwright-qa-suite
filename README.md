@@ -111,3 +111,11 @@ The suite contains 12 passing tests across UI, public API and voice detector API
 The following screenshot shows the generated pytest HTML execution report.
 
 ![Pytest HTML report](docs/images/pytest-report.png)
+
+## Requirement Traceability
+
+Each automated test is linked to a documented requirement using custom pytest markers (`@pytest.mark.req`). This provides a clear mapping between expected behavior and its corresponding automated test.
+
+The project currently maps all 12 automated tests to requirement IDs REQ-001 through REQ-012.
+
+See the [Requirement Traceability Matrix](docs/traceability.md) for the complete mapping.
