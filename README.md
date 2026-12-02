@@ -70,3 +70,30 @@ I used an AI assistant to help draft the initial structure and test code. I ran 
 ## Limits
 
 Small suite, Chromium coverage, public demo targets and synthetic audio for integration checks. No visual regression testing or production performance benchmarking.
+
+## Test Results
+
+Latest local full-suite run:
+
+| Test category | Tests |
+|---|---:|
+| UI and public API tests | 8 |
+| Voice detector API integration tests | 4 |
+| **Total** | **12 passed** |
+
+**Latest full-suite result:** `12 passed in 11.54s`
+
+### Voice API integration checks
+
+The voice detector integration tests independently passed:
+
+- Health endpoint and model readiness
+- Valid WAV audio upload and detection response
+- Invalid audio rejection (`422`)
+- Audio below minimum duration rejection (`422`)
+
+The integration tests train a temporary model using synthetic data and start a local FastAPI service. The response-time measurements are local test observations, not production performance benchmarks.
+
+> These results validate API integration and input handling. They do not measure the detector's research accuracy or establish production readiness.
+
+GitHub Actions runs the full suite on pushes and pull requests. See the workflow badge above for the latest CI status.
