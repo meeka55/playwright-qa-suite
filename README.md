@@ -97,3 +97,17 @@ The integration tests train a temporary model using synthetic data and start a l
 > These results validate API integration and input handling. They do not measure the detector's research accuracy or establish production readiness.
 
 GitHub Actions runs the full suite on pushes and pull requests. See the workflow badge above for the latest CI status.
+
+## Visual Test Evidence
+
+### Test distribution
+
+The suite contains 12 passing tests across UI, public API and voice detector API integration.
+
+![Automated test results chart](docs/images/test-results-chart.png)
+
+### Pytest HTML report
+
+The following screenshot shows the generated pytest HTML execution report.
+
+![Pytest HTML report](docs/images/pytest-report.png)
