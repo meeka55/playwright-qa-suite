@@ -10,3 +10,7 @@
 | REQ-006 | Post API returns the expected fields | tests/api/test_posts_api.py::test_get_post_has_expected_fields |
 | REQ-007 | Missing post returns 404 | tests/api/test_posts_api.py::test_missing_post_returns_404 |
 | REQ-008 | Creating a post returns 201 | tests/api/test_posts_api.py::test_create_post_returns_201 |
+| REQ-009 | Voice detector health endpoint reports a loaded model | tests/voice_api/test_detection_api.py::test_health_endpoint_reports_loaded_model |
+| REQ-010 | Valid audio upload returns a detection response | tests/voice_api/test_detection_api.py::test_valid_audio_returns_detection_response |
+| REQ-011 | Invalid audio upload is rejected | tests/voice_api/test_detection_api.py::test_invalid_audio_returns_422 |
+| REQ-012 | Audio below the minimum duration is rejected | tests/voice_api/test_detection_api.py::test_audio_below_minimum_duration_returns_422 |

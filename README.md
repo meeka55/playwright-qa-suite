@@ -2,26 +2,71 @@
 
 ![tests](https://github.com/meeka55/playwright-qa-suite/actions/workflows/tests.yml/badge.svg)
 
-A Python and Playwright test suite covering UI and API checks, built as a practice project against public demo sites (SauceDemo and JSONPlaceholder). It is not production work.
+A Python and Playwright test suite covering UI, public API and ML-service integration checks. It is a practice project using public demo sites (SauceDemo and JSONPlaceholder) and a separate voice-spoof-detector project. It is not production work.
 
 ## What it covers
-- **UI tests:** login, locked-out user, wrong password, cart badge, checkout, written with page objects.
-- **API tests:** response fields, 404 handling, create returns 201.
-- **Reusable components:** page objects in `pages/`, fixtures in `conftest.py`, data builders in `utils/`.
-- **Evidence on failure:** screenshots, traces and video are saved automatically, and an HTML report is generated.
-- **Traceability:** each test carries a `@pytest.mark.req("REQ-xxx")` marker; see `docs/traceability.md`.
-- **CI:** GitHub Actions runs the suite on every push and uploads the report and traces.
 
-## Run it
-    pip install -r requirements.txt
-    playwright install --with-deps chromium
-    pytest
+- **UI tests:** login, locked-out user, wrong password, cart badge and checkout, written with page objects.
+- **Public API tests:** response fields, 404 handling and create returns 201.
+- **ML API integration tests:** health and model readiness, valid WAV upload, invalid audio handling and minimum-duration validation against a locally started FastAPI service.
+- **Reusable components:** page objects in `pages/`, fixtures in `conftest.py`, data builders in `utils/`.
+- **Evidence on failure:** screenshots, traces and video are saved automatically; an HTML report is generated.
+- **Integration measurements:** local API response times and status codes are written to `test-results/voice-api-validation.json`.
+- **Traceability:** tests carry `@pytest.mark.req("REQ-xxx")` markers; see `docs/traceability.md`.
+- **CI:** GitHub Actions runs the suite on pushes and pull requests and uploads the report and test evidence.
+
+## Setup
+
+The voice API integration tests require the sibling `voice-spoof-detector` repository.
+
+From the directory containing this repository, clone the detector if it is not already present:
+
+```bash
+git clone https://github.com/meeka55/voice-spoof-detector.git ../voice-spoof-detector
+```
+
+Install the QA and detector projects:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -e ../voice-spoof-detector
+python -m playwright install --with-deps chromium
+```
+
+## Run tests
+
+Run the complete suite:
+
+```bash
+python -m pytest
+```
+
+Run only UI and public API tests:
+
+```bash
+python -m pytest tests/ui tests/api
+```
+
+Run only voice detector API integration tests:
+
+```bash
+python -m pytest tests/voice_api -m voice_api -v
+```
+
+## Voice API test scope
+
+The integration fixture creates a small temporary model using synthetic test data, starts the detector API locally, sends HTTP requests with generated WAV audio, and shuts the service down after the test session.
+
+These tests validate API availability, response structure and input validation. They do not evaluate research-model accuracy or establish production performance. The response times in the JSON report are local test measurements, not a production benchmark. The synthetic test audio is not a substitute for the ASVspoof evaluation dataset.
 
 ## Failure triage
+
 `docs/failure-triage.md` records three deliberate failures, with the real output in `docs/triage_evidence/`, sorted into test code, test data and environment causes. The last two commits show replacing a brittle fixed wait with `expect`'s automatic retry.
 
 ## How I used AI
+
 I used an AI assistant to help draft the initial structure and test code. I ran the suite, adjusted selectors against the demo site, and wrote the triage notes from failures I observed myself.
 
 ## Limits
-Small suite, one browser (Chromium), public demo targets, and no performance or visual testing.
+
+Small suite, Chromium coverage, public demo targets and synthetic audio for integration checks. No visual regression testing or production performance benchmarking.
