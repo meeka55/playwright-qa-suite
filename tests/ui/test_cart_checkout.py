@@ -6,7 +6,6 @@ from utils.data_builders import build_customer
 @pytest.mark.req("REQ-004")
 def test_add_item_updates_cart_badge(logged_in):
     logged_in.add_to_cart("sauce-labs-backpack")
-    logged_in.page.wait_for_timeout(2000)
     expect(logged_in.cart_badge).to_have_text("1")
 
 @pytest.mark.req("REQ-005")
